@@ -1793,3 +1793,67 @@ body.demo-active #busted-panel {
     100% { transform: scale(1); }
 }
 
+.member-launcher {
+    position: fixed;
+    z-index: 3;
+    top: max(18px, calc(12px + var(--safe-top)));
+    left: max(18px, calc(12px + var(--safe-left)));
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    max-width: min(280px, 52vw);
+    pointer-events: auto;
+}
+.member-count {
+    color: #f8fafc;
+    font-size: 11px;
+    font-weight: 700;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+}
+.member-launcher-button {
+    min-height: 38px;
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 194, 26, 0.7);
+    border-radius: 10px;
+    background: rgba(12, 15, 22, 0.88);
+    color: var(--taxi);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+}
+.member-launcher-button:hover,
+.member-launcher-button:focus-visible { background: rgba(255, 194, 26, 0.18); }
+.member-overlay { z-index: 60; align-items: center; touch-action: auto; }
+.member-box { max-width: 420px; touch-action: auto; }
+.member-intro { margin: 0 0 10px; color: var(--text-2); font-size: 12px; line-height: 1.5; }
+.member-count-copy { margin-bottom: 14px; color: var(--taxi); font-size: 11px; font-weight: 750; }
+.member-form { display: flex; flex-direction: column; gap: 10px; }
+.member-field { display: flex; flex-direction: column; gap: 6px; color: var(--text-2); font-size: 10px; font-weight: 750; letter-spacing: 0.06em; }
+.member-field input {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 11px;
+    border: 1px solid var(--glass-border);
+    border-radius: 9px;
+    background: rgba(0, 0, 0, 0.28);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    letter-spacing: normal;
+    user-select: text;
+    -webkit-user-select: text;
+    touch-action: auto;
+}
+.member-field input:focus { outline: 2px solid rgba(255, 194, 26, 0.7); outline-offset: 1px; }
+.member-mode-toggle { width: 100%; margin-top: 12px; color: var(--sky); font-size: 11px; font-weight: 700; }
+.member-mode-toggle:hover { text-decoration: underline; }
+.member-account-label { margin-bottom: 4px; color: var(--text-3); font-size: 10px; font-weight: 800; }
+.member-account-email { margin-bottom: 14px; overflow-wrap: anywhere; font-size: 14px; }
+.member-status { min-height: 18px; margin-top: 12px; color: var(--text-2); font-size: 11px; line-height: 1.45; }
+.member-status:empty { display: none; }
+@media (max-width: 600px) {
+    .member-launcher { top: max(12px, calc(8px + var(--safe-top))); left: max(12px, calc(8px + var(--safe-left))); }
+    .member-launcher-button { min-height: 36px; padding: 7px 9px; }
+}
+

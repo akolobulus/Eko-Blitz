@@ -385,6 +385,10 @@
     <!-- MAIN MENU (Classic Eko Blitz: Bottom-Left Brand + Right Menu Stack) -->
     <div id="start-menu" class="pb2-menu hidden">
         <div class="pb2-scanlines" aria-hidden="true"></div>
+        <aside class="member-launcher" aria-label="Player account">
+            <div id="member-count" class="member-count">Loading player count…</div>
+            <button id="btn-members" class="member-launcher-button" type="button">JOIN / SIGN IN</button>
+        </aside>
         <div class="pb2-brand-corner">
             <div class="pb2-logo">
                 <span class="pb2-word">EKO</span><span class="pb2-two">BLITZ</span>
@@ -396,6 +400,38 @@
             <nav id="pb2-menu-list" class="pb2-menu-list" aria-label="Main Menu"></nav>
         </div>
     </div>
+
+    <section id="members-modal" class="overlay-screen hidden member-overlay" role="dialog" aria-modal="true" aria-labelledby="member-form-title">
+        <div class="modal-box panel member-box">
+            <div class="modal-head">
+                <div>
+                    <div class="tag-taxi">EKO BLITZ COMMUNITY</div>
+                    <h2 id="member-form-title">CREATE YOUR ACCOUNT</h2>
+                </div>
+                <button id="btn-close-members" class="btn-secondary" type="button" aria-label="Close account window">CLOSE</button>
+            </div>
+            <p class="member-intro">Create an account to keep your membership across sessions. Sign in on another device to use the same account.</p>
+            <p id="member-count-copy" class="member-count-copy">Loading player count…</p>
+            <div id="member-auth-form">
+                <form id="member-form" class="member-form">
+                    <label class="member-field">EMAIL
+                        <input id="member-email" type="email" autocomplete="email" maxlength="254" required>
+                    </label>
+                    <label class="member-field">PASSWORD
+                        <input id="member-password" type="password" autocomplete="new-password" minlength="6" required>
+                    </label>
+                    <button id="member-submit" class="btn-primary full-width" type="submit">CREATE ACCOUNT</button>
+                </form>
+                <button id="member-mode-toggle" class="member-mode-toggle" type="button">Already a member? Sign in</button>
+            </div>
+            <div id="member-account" class="hidden">
+                <p class="member-account-label">SIGNED IN AS</p>
+                <p id="member-account-email" class="member-account-email"></p>
+                <button id="member-signout" class="btn-secondary full-width" type="button">SIGN OUT</button>
+            </div>
+            <p id="member-status" class="member-status" role="status" aria-live="polite"></p>
+        </div>
+    </section>
 
     <!-- Vehicle Garage Modal (18 Vehicles) -->
     <div id="garage-modal" class="overlay-screen hidden">
