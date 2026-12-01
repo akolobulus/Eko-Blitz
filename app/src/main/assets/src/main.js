@@ -7,6 +7,7 @@ import { CombatAndAI, WEAPON_SPECS } from './combat.js';
 import { GameModeManager, CORE_MODES, STORY_CHAPTERS, CAMPAIGN_EPISODES, ARENA_MODES, MODE_TUTORIALS } from './modes.js';
 import { UIManager } from './ui.js';
 import { MembersManager } from './members.js';
+import { SessionTracker } from './session-tracker.js';
 
 const DEMO_REEL = [
     {
@@ -2080,6 +2081,8 @@ class EkoBlitzApp {
 window.addEventListener('DOMContentLoaded', () => {
     const app = new EkoBlitzApp();
     const members = new MembersManager();
+    const sessions = new SessionTracker();
     void members.init();
+    sessions.start();
     app.startLoop();
 });

@@ -1,6 +1,6 @@
 # EKO BLITZ: STREET SYNDICATE
 
-**Eko Blitz** *(full title: **Eko Blitz: Street Syndicate**)* is a 3D open-city arcade action, vehicular mayhem, and street-warfare game built with **Kotlin + Jetpack Compose (Android)** and a custom **Three.js WebGL** 3D engine.
+**Eko Blitz: Street Syndicate** is a 3D open-city action game where you explore sprawling cities, take the wheel of 18 vehicles, and jump into story missions, street battles, races, and more. Built with **Kotlin and Jetpack Compose** for Android and powered by a custom **Three.js WebGL** engine for the web.
 
 **Created & Built by Akolo Bulus**
 
@@ -10,7 +10,9 @@
 - **iPhone and iPad:** [Play in Safari on GitHub Pages](https://akolobulus.github.io/Eko-Blitz/). iOS devices use the web version; this Android project does not produce an iOS IPA.
 - **Web:** [Play on Vercel](https://ekoblitz.vercel.app/).
 
-The Android APK is a free, debug-signed sideload build. Android may show a sideloading or Play Protect warning; no warning-free guarantee is possible. Each automated build uses a temporary debug key, so uninstall the previous build before installing an update. Internet access is needed to load Three.js. GitHub publishes the APK when a `v*` version tag is pushed.
+The Android APK is a free, debug-signed sideload build. Android may show a sideloading or Play Protect warning; no warning-free guarantee is possible. Internet access is needed to load Three.js.
+
+When the game opens, it sends a randomly generated, persistent device ID to the Mavuly session service and sends a session heartbeat every 45 seconds while open. The ID is stored in the browser or app WebView and is used for session tracking; gameplay does not require an account.
 
 ---
 
