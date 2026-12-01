@@ -2,6 +2,8 @@
 
 **Eko Blitz: Street Syndicate** is a 3D open-city action game where you explore sprawling cities, take the wheel of 18 vehicles, and jump into story missions, street battles, races, and more. Built with **Kotlin and Jetpack Compose** for Android and powered by a custom **Three.js WebGL** engine for the web.
 
+**[▶ Watch the Eko Blitz demo](https://youtu.be/IrZD-tBPXQo)**
+
 **Created & Built by Akolo Bulus**
 
 ### Download and Play
