@@ -14,8 +14,6 @@
 
 The Android APK is a free, debug-signed sideload build. Android may show a sideloading or Play Protect warning; no warning-free guarantee is possible. Internet access is needed to load Three.js.
 
-When the game opens, it sends a randomly generated, persistent device ID to the Mavuly session service and sends a session heartbeat every 45 seconds while open. The ID is stored in the browser or app WebView and is used for session tracking; gameplay does not require an account.
-
 ---
 
 ## Table of Contents
