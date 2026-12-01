@@ -38,6 +38,7 @@ export class SessionTracker {
 			return;
 		}
 
+		window.__ekoSessionTrackerStarted = true;
 		void this.startSession();
 		this.heartbeatTimer = window.setInterval(() => {
 			if (this.sessionId) {

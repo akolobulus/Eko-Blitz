@@ -8,7 +8,7 @@
 
 ### Download and Play
 
-- **Android:** [Download the Eko Blitz v1.0.2 APK](https://github.com/akolobulus/Eko-Blitz/releases/download/v1.0.2/eko-blitz-android.apk) (Android 7.0 or later).
+- **Android:** [Download the Eko Blitz v1.0.3 APK](https://github.com/akolobulus/Eko-Blitz/releases/download/v1.0.3/eko-blitz-android.apk) (Android 7.0 or later).
 - **iPhone and iPad:** [Play in Safari on GitHub Pages](https://akolobulus.github.io/Eko-Blitz/). iOS devices use the web version; this Android project does not produce an iOS IPA.
 - **Web:** [Play on Vercel](https://ekoblitz.vercel.app/).
 
