@@ -12,25 +12,6 @@
 
 The Android APK is a free, debug-signed sideload build. Android may show a sideloading or Play Protect warning; no warning-free guarantee is possible. Each automated build uses a temporary debug key, so uninstall the previous build before installing an update. Internet access is needed to load Three.js. GitHub publishes the APK when a `v*` version tag is pushed.
 
-### Member accounts and signup count
-
-The Vercel web game uses Supabase Auth for email/password signup and sign-in. Supabase stores member accounts, and sessions persist in each browser; members can sign in from another device. The displayed total is registered Supabase Auth accounts, not currently online players. Email confirmation follows your Supabase Auth settings.
-
-#### Supabase setup
-
-1. **Create a Supabase project.** Go to [supabase.com](https://supabase.com/), sign in, and create a project. Save the database password somewhere secure; it is not needed in the game or Vercel.
-2. **Create the member-count function.** In your Supabase project, open **SQL Editor → New query**. Open [`supabase/migrations/20261201000000_member_count.sql`](supabase/migrations/20261201000000_member_count.sql) in this repository, copy all its SQL into the editor, and click **Run**. This creates a function that exposes only the total member count; it does not expose member emails or account records.
-3. **Copy the public project settings.** In Supabase, open **Project Settings → API** (or **API Keys**). Copy the **Project URL** and the **publishable/anon key**. In the Vercel dashboard, open the Eko Blitz project at **Settings → Environment Variables** and add:
-   - `SUPABASE_URL` — the Supabase Project URL.
-   - `SUPABASE_ANON_KEY` — the Supabase publishable key (or legacy anon key).
-
-   Apply both variables to **Production**. These are public client settings. **Never add the Supabase `service_role` or secret key**; the website must only use the publishable/anon key.
-4. **Allow the website URL for email confirmation.** In Supabase, open **Authentication → URL Configuration**. Set **Site URL** to `https://ekoblitz.vercel.app`. Add `https://ekoblitz.vercel.app/**` under **Redirect URLs**, then save. Keep email confirmation enabled if you want new members to verify their email before signing in.
-5. **Redeploy the website.** In Vercel, open **Deployments**, select the latest production deployment, and choose **Redeploy** after adding the environment variables. The Supabase settings are inserted into the static site during its build; the current deployment will not pick them up until it is rebuilt.
-6. **Test it.** Visit [ekoblitz.vercel.app](https://ekoblitz.vercel.app/), choose **JOIN / SIGN IN**, create an account with an email you can access, and follow the confirmation email if prompted. The registered-player count should update. Sign out and sign back in to verify the account persists.
-
-Until Supabase is configured and the Vercel site redeployed, gameplay remains available but signup and the live count are unavailable. The displayed number is the total registered Supabase Auth accounts, **not** a count of players currently online.
-
 ---
 
 ## Table of Contents

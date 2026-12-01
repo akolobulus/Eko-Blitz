@@ -90,12 +90,12 @@ export class MembersManager {
 		this.setStatus(this.mode === 'signup' ? 'Creating your account…' : 'Signing in…');
 		try {
 			const result = this.mode === 'signup'
-				? await this.client.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin } })
+				? await this.client.auth.signUp({ email, password })
 				: await this.client.auth.signInWithPassword({ email, password });
 			if (result.error) throw result.error;
 
 			if (this.mode === 'signup' && !result.data.session) {
-				this.setStatus('Account created. Check your email to confirm it, then sign in.');
+				this.setStatus('Account created, but sign-in is waiting for email confirmation. Disable email confirmation in Supabase Auth to allow immediate sign-in.');
 			} else {
 				this.setStatus(this.mode === 'signup' ? 'Account created. You are signed in.' : 'You are signed in.');
 				this.passwordInput.value = '';
