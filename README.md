@@ -4,6 +4,13 @@
 
 **Created & Built by Akolo Bulus**
 
+### Download and Play
+
+- **Android:** [Download the latest APK](https://github.com/akolobulus/Eko-Blitz/releases/latest/download/eko-blitz-android.apk) (Android 7.0 or later).
+- **iPhone and iPad:** [Play the web version in Safari](https://akolobulus.github.io/Eko-Blitz/). This Android project does not produce an iOS APK or IPA.
+
+The Android APK is a free, debug-signed sideload build. Android may show a sideloading or Play Protect warning; no warning-free guarantee is possible. Each automated build uses a temporary debug key, so uninstall the previous build before installing an update. Internet access is needed to load Three.js. GitHub publishes the APK when a `v*` version tag is pushed. To enable the Safari version, select **GitHub Actions** as the source in the repository's **Settings → Pages**; it then deploys from `main`.
+
 ---
 
 ## Table of Contents
