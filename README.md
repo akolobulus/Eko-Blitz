@@ -9,12 +9,14 @@
 ### Download and Play
 
 - **Android:** [Download the latest Eko Blitz APK](https://github.com/akolobulus/Eko-Blitz/releases/latest/download/eko-blitz-android.apk) (Android 7.0 or later).
+<!--
 - **iPhone and iPad:** [Play in Safari on GitHub Pages](https://akolobulus.github.io/Eko-Blitz/). iOS devices use the web version; this Android project does not produce an iOS IPA.
 - **Web:** [Play on Vercel](https://ekoblitz.vercel.app/).
 
 The Android APK is a free, debug-signed sideload build. Android may show a sideloading or Play Protect warning; no warning-free guarantee is possible. Internet access is needed to load Three.js.
 
 ---
+-->
 
 ## Table of Contents
 
