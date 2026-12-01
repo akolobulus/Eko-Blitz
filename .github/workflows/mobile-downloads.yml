@@ -57,6 +57,8 @@ jobs:
 
       - name: Test APK in Android emulator
         uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ANDROID_I_WANT_MY_TCG: "yes"
         with:
           api-level: 35
           target: google_apis
@@ -85,7 +87,7 @@ jobs:
         run: gh release create "$GITHUB_REF_NAME" eko-blitz-android.apk eko-blitz-android.apk.sha256 --title "Eko Blitz $GITHUB_REF_NAME" --generate-notes
 
       - name: Retire previous APK download
-        if: github.ref == 'refs/tags/v1.0.3'
+        if: github.ref == 'refs/tags/v1.0.4'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

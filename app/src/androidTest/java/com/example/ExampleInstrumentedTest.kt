@@ -19,7 +19,7 @@ class ExampleInstrumentedTest {
   fun gameLoadsAndSessionTrackerStarts() {
     val scenario = ActivityScenario.launch(MainActivity::class.java)
     try {
-      val deadline = SystemClock.uptimeMillis() + TimeUnit.SECONDS.toMillis(90)
+      val deadline = SystemClock.uptimeMillis() + TimeUnit.SECONDS.toMillis(180)
       var gameReady = false
 
       while (!gameReady && SystemClock.uptimeMillis() < deadline) {
@@ -52,7 +52,7 @@ class ExampleInstrumentedTest {
       }
 
       assertTrue(
-        "The game did not reach its menu with WebGL and persistent session tracking within 90 seconds.",
+        "The game did not reach its menu with WebGL and persistent session tracking within 180 seconds.",
         gameReady
       )
     } finally {
