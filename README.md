@@ -26,7 +26,7 @@ The Vercel web game uses Supabase Auth for email/password signup and sign-in. Su
 
    Apply both variables to **Production**. These are public client settings. **Never add the Supabase `service_role` or secret key**; the website must only use the publishable/anon key.
 4. **Allow the website URL for email confirmation.** In Supabase, open **Authentication → URL Configuration**. Set **Site URL** to `https://ekoblitz.vercel.app`. Add `https://ekoblitz.vercel.app/**` under **Redirect URLs**, then save. Keep email confirmation enabled if you want new members to verify their email before signing in.
-5. **Redeploy the website.** In Vercel, open **Deployments** and redeploy the latest deployment after adding the environment variables (or push this repository's changes to trigger a new deploy). Environment variables are included in the static site at build time.
+5. **Redeploy the website.** In Vercel, open **Deployments**, select the latest production deployment, and choose **Redeploy** after adding the environment variables. The Supabase settings are inserted into the static site during its build; the current deployment will not pick them up until it is rebuilt.
 6. **Test it.** Visit [ekoblitz.vercel.app](https://ekoblitz.vercel.app/), choose **JOIN / SIGN IN**, create an account with an email you can access, and follow the confirmation email if prompted. The registered-player count should update. Sign out and sign back in to verify the account persists.
 
 Until Supabase is configured and the Vercel site redeployed, gameplay remains available but signup and the live count are unavailable. The displayed number is the total registered Supabase Auth accounts, **not** a count of players currently online.
