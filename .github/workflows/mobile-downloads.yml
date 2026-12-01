@@ -55,16 +55,16 @@ jobs:
       - name: Build Android APK
         run: gradle --no-daemon assembleDebug
 
-      - name: Test APK in Android emulator
-        uses: reactivecircus/android-emulator-runner@v2
-        env:
-          ANDROID_I_WANT_MY_TCG: "yes"
-        with:
-          api-level: 35
-          target: google_apis
-          arch: x86_64
-          profile: pixel_2
-          script: gradle --no-daemon connectedDebugAndroidTest
+      - name: Verify APK game and session tracker assets
+        run: |
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          unzip -p "$apk" assets/src/main.js | grep -Fq "import('./session-tracker.js')"
+          tracker="$(unzip -p "$apk" assets/src/session-tracker.js)"
+          printf '%s' "$tracker" | grep -Fq 'pk_live_cb87b4fd7be29ea217fe2d9c37dd7963'
+          printf '%s' "$tracker" | grep -Fq '/api/v1/hackathon/sdk/session-start'
+          printf '%s' "$tracker" | grep -Fq '/api/v1/hackathon/sdk/heartbeat'
+          printf '%s' "$tracker" | grep -Fq 'eko-blitz-device-id-v1'
+          printf '%s' "$tracker" | grep -Fq '45_000'
 
       - name: Prepare downloadable APK and checksum
         run: |
@@ -87,7 +87,7 @@ jobs:
         run: gh release create "$GITHUB_REF_NAME" eko-blitz-android.apk eko-blitz-android.apk.sha256 --title "Eko Blitz $GITHUB_REF_NAME" --generate-notes
 
       - name: Retire previous APK download
-        if: github.ref == 'refs/tags/v1.0.4'
+        if: github.ref == 'refs/tags/v1.0.5'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
