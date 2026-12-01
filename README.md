@@ -7,9 +7,14 @@
 ### Download and Play
 
 - **Android:** [Download the latest APK](https://github.com/akolobulus/Eko-Blitz/releases/latest/download/eko-blitz-android.apk) (Android 7.0 or later).
-- **iPhone and iPad:** [Play the web version in Safari](https://akolobulus.github.io/Eko-Blitz/). This Android project does not produce an iOS APK or IPA.
+- **iPhone and iPad:** [Play in Safari on GitHub Pages](https://akolobulus.github.io/Eko-Blitz/). iOS devices use the web version; this Android project does not produce an iOS IPA.
+- **Vercel:** `https://ekoblitz.vercel.app/` (enable the one-time Vercel setup below to publish here).
 
-The Android APK is a free, debug-signed sideload build. Android may show a sideloading or Play Protect warning; no warning-free guarantee is possible. Each automated build uses a temporary debug key, so uninstall the previous build before installing an update. Internet access is needed to load Three.js. GitHub publishes the APK when a `v*` version tag is pushed. To enable the Safari version, select **GitHub Actions** as the source in the repository's **Settings → Pages**; it then deploys from `main`.
+The Android APK is a free, debug-signed sideload build. Android may show a sideloading or Play Protect warning; no warning-free guarantee is possible. Each automated build uses a temporary debug key, so uninstall the previous build before installing an update. Internet access is needed to load Three.js. GitHub publishes the APK when a `v*` version tag is pushed.
+
+#### Enable Vercel hosting
+
+The GitHub Pages site above is already live. To deploy to `ekoblitz.vercel.app`, import this GitHub repository as a Vercel project, use the repository root, and assign `ekoblitz.vercel.app` in the Vercel project's domain settings. Add `VERCEL_TOKEN`, `VERCEL_ORG_ID`, and `VERCEL_PROJECT_ID` under GitHub repository **Settings → Secrets and variables → Actions → Secrets**. Add the Actions variable `VERCEL_DEPLOY_ENABLED` with value `true` under **Variables** to turn on automatic production deploys from `main`. The organization and project IDs are in `.vercel/project.json` after linking the repository to Vercel. Keep the token private. See [`vercel.json`](vercel.json) for the static-site build configuration.
 
 ---
 

@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node -e \"require('node:fs').cpSync('app/src/main/assets', 'web-dist', { recursive: true })\"",
+  "outputDirectory": "web-dist"
+}
