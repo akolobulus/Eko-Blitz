@@ -1,0 +1,6 @@
+{
+  "name": "Eko Blitz",
+  "description": "Eko Blitz: Street Syndicate — 3D open-world action-driving and combat sandbox across 13 cities with Lagos Danfo buses, 18 vehicles, 10 weapons, 9 modes, campaigns, and story chapters.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

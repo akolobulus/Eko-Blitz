@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0a0b0d">
+    <title>EKO BLITZ: STREET SYNDICATE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Crisp 24x24 Vector Stroke Icon Sprite -->
+    <svg class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+            <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+            <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5.5 12h13"/></symbol>
+            <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.4"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><path d="M12 2.5v3.1M12 18.4v3.1M2.5 12h3.1M18.4 12h3.1"/></symbol>
+            <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+            <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m20 20-4.6-4.6"/></symbol>
+            <symbol id="i-close" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol>
+            <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="4.5" width="3.8" height="15" rx="1" fill="currentColor" stroke="none"/><rect x="13.7" y="4.5" width="3.8" height="15" rx="1" fill="currentColor" stroke="none"/></symbol>
+        </defs>
+    </svg>
+
+    <!-- WebGL 3D Viewport -->
+    <div id="game-container"></div>
+
+    <!-- Screen Effects & Floating Popups -->
+    <div id="speed-lines"></div>
+    <div id="damage-vignette"></div>
+    <div id="rival-tags-layer" aria-hidden="true">
+        <div id="hud-waypoint" class="hud-waypoint hidden" aria-hidden="true">
+            <span id="hud-waypoint-text"></span>
+        </div>
+    </div>
+    <div id="floating-popups-layer"></div>
+
+    <!-- Center Aim Reticle (Crimson 4-Tick Crosshair) -->
+    <div id="crosshair" class="hidden" aria-hidden="true">
+        <svg viewBox="0 0 36 36" class="crosshair-svg">
+            <line x1="18" y1="3" x2="18" y2="12" stroke="#e11d48" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="18" y1="24" x2="18" y2="33" stroke="#e11d48" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="3" y1="18" x2="12" y2="18" stroke="#e11d48" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="24" y1="18" x2="33" y2="18" stroke="#e11d48" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="overlay-screen" role="status" aria-live="polite">
+        <div class="loader">
+            <span class="mta-bullet loader-bullet" aria-hidden="true">EB</span>
+            <div class="loader-title">EKO BLITZ</div>
+            <div class="loader-sub-title">STREET SYNDICATE</div>
+            <div class="loader-track" aria-hidden="true"><div id="loading-bar" class="loader-fill"></div></div>
+            <div id="loading-status">Loading 13 cities, landmarks &amp; 18 rides...</div>
+        </div>
+    </div>
+
+    <!-- Animated Lagos Bridge Cinematic Intro Overlay (Demo Opener) -->
+    <div id="demo-intro-overlay" class="demo-intro-overlay hidden" aria-live="polite">
+        <div class="demo-cinema-bar is-top" aria-hidden="true"></div>
+        <div class="demo-cinema-bar is-bottom" aria-hidden="true"></div>
+        <div class="pb2-scanlines" aria-hidden="true"></div>
+
+        <div id="intro-card-credit" class="intro-stage">
+            <div class="intro-credit-eyebrow">BUILT BY</div>
+            <div class="intro-credit-name">AKOLO BULUS</div>
+            <div class="intro-rule is-gold"></div>
+        </div>
+
+        <div id="intro-card-brand" class="intro-stage">
+            <div class="intro-brand-lockup">
+                <div class="pb2-logo intro-pb2-logo">
+                    <span class="pb2-word">EKO</span><span class="pb2-two">BLITZ</span>
+                </div>
+                <div class="pb2-tagline intro-pb2-tag">STREET SYNDICATE</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Non-Black Kinetic Transition Effects Layer -->
+    <div id="demo-fx-transition" class="demo-fx-transition" aria-hidden="true">
+        <div class="demo-fx-beam"></div>
+        <div class="demo-fx-iris"></div>
+        <div class="demo-fx-prism-top"></div>
+        <div class="demo-fx-prism-bot"></div>
+    </div>
+
+    <!-- Eko Blitz In-Game HUD -->
+    <div id="hud" class="hud-root hidden">
+        <!-- Top-Left: Borderless Pause || Button, Circular Radar & Kill Feed -->
+        <header class="hud hud-top-left">
+            <div class="pb2-radar-row">
+                <button id="btn-pause" class="pb2-pause-btn" type="button" title="Pause &amp; Game Settings [Esc]" aria-label="Pause">
+                    <svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg>
+                </button>
+                <aside id="minimap-card" class="pb2-radar" aria-label="Live City Radar Minimap" title="Open Interactive Street Atlas [M]">
+                    <canvas id="minimap-canvas"></canvas>
+                </aside>
+            </div>
+            <div id="kill-feed" class="pb2-kill-feed" aria-live="off"></div>
+        </header>
+
+        <!-- Far-Left Mid Edge: Minimalist Vertical Health & Armor Strip -->
+        <div id="hud-hp-strip" class="hud pb2-hp-strip" aria-label="Health and Armor">
+            <div class="pb2-hp-track">
+                <div id="hud-hp-bar" class="pb2-hp-fill"></div>
+            </div>
+            <div class="pb2-arm-track">
+                <div id="hud-arm-bar" class="pb2-arm-fill"></div>
+            </div>
+        </div>
+
+        <!-- Top-Center: Demo Showcase Bar, Wanted Stars, Objective Pill, Toasts & Contextual Prompts -->
+        <div class="hud hud-top-center">
+            <div id="demo-overlay" class="demo-bar hidden" role="status" aria-live="polite">
+                <div class="demo-bar-top">
+                    <span class="demo-live-dot" aria-hidden="true"></span>
+                    <span id="demo-scene-tag" class="demo-scene-tag">DEMO 1/9</span>
+                    <span id="demo-title" class="demo-title">CAPTURE THE SWAG · LAGOS</span>
+                </div>
+                <div class="demo-bar-sub-row">
+                    <span id="demo-sub" class="demo-sub">Steal the Golden Briefcase from Red Base and return it to Blue Base 3 times.</span>
+                </div>
+                <div class="demo-progress-track"><div id="demo-progress-fill" class="demo-progress-fill"></div></div>
+            </div>
+            <div id="hud-stars" class="pb2-stars hidden" aria-label="Wanted level">
+                <span data-star="1">★</span>
+                <span data-star="2">★</span>
+                <span data-star="3">★</span>
+                <span data-star="4">★</span>
+                <span data-star="5">★</span>
+                <span data-star="6">★</span>
+            </div>
+            <div id="hud-objective-pill" class="pb2-objective-pill hidden"></div>
+            <div id="hud-swag-panel" class="pb2-swag-panel hidden" aria-label="Capture the Swag Status">
+                <div class="pb2-swag-top-row">
+                    <div class="pb2-swag-score-wrap">
+                        <span class="pb2-swag-team">BLUE</span>
+                        <div id="hud-swag-pips" class="pb2-swag-pips"></div>
+                        <span id="hud-swag-count" class="pb2-swag-count">0/3</span>
+                    </div>
+                    <span id="hud-swag-state" class="pb2-swag-state">RED SWAG: AT BASE</span>
+                </div>
+                <div id="hud-swag-timer-wrap" class="pb2-swag-timer-wrap hidden">
+                    <div class="pb2-swag-timer-head">
+                        <span>RETURN TIMER</span>
+                        <span id="hud-swag-timer-val">90s</span>
+                    </div>
+                    <div class="pb2-swag-timer-track">
+                        <div id="hud-swag-timer-bar" class="pb2-swag-timer-fill"></div>
+                    </div>
+                </div>
+                <div id="hud-swag-carrying" class="pb2-swag-carrying hidden">
+                    💼 CARRYING RED SWAG — RETURN TO BLUE BASE!
+                </div>
+            </div>
+            <div id="hud-start-alert" class="pb2-start-alert panel hidden" role="status" aria-live="polite">
+                <div class="pb2-sa-head">
+                    <span id="sa-badge" class="pb2-sa-badge">EVENT BRIEFING</span>
+                    <button id="btn-close-start-alert" class="pb2-sa-close" type="button" aria-label="Dismiss briefing">✕</button>
+                </div>
+                <div id="sa-title" class="pb2-sa-title">BACKALLEY BRAWL</div>
+                <div id="sa-story" class="pb2-sa-story"></div>
+                <div id="sa-todo" class="pb2-sa-todo"></div>
+            </div>
+            <div id="toast-feed" class="toast-feed"></div>
+            <div id="busted-panel" class="panel busted-panel hidden">
+                <div class="busted-title">POLICE ARRESTING YOU — DRIVE OR SHOOT!</div>
+                <div class="busted-track"><div id="busted-bar" class="busted-fill"></div></div>
+            </div>
+            <div id="hud-prompt" class="pb2-prompt hidden"></div>
+            <div id="hud-gadget-bar" class="pb2-prompt hidden">
+                REMOTE ACTIVE — TAP DET OR PRESS [G]
+            </div>
+            <div id="heli-hint" class="pb2-prompt hidden">
+                HELI: UP / DOWN ON RIGHT · DRAG TO AIM
+            </div>
+        </div>
+
+        <!-- Center Event Banner Popup (Capture the Swag steals, scores & returns) -->
+        <div id="hud-event-banner" class="pb2-event-banner hidden" aria-live="polite">
+            <div id="eb-title" class="pb2-eb-title">YOU STOLE THE RED SWAG!</div>
+            <div id="eb-sub" class="pb2-eb-sub">Deliver it to Blue Base for +1 Point!</div>
+        </div>
+
+        <!-- Top-Right: Borderless Weapon Display, Driving Vehicle Bar, Scoreboard List & Timer -->
+        <div class="hud hud-top-right">
+            <button id="hud-wep-area" class="pb2-wep-area" type="button" title="Tap to switch weapon [1-0 / Wheel]">
+                <div class="pb2-wep-primary">
+                    <div class="pb2-wep-top">
+                        <span id="hud-wep-icon" class="pb2-wep-icon">🔫</span>
+                        <span id="hud-wep-ammo" class="pb2-wep-ammo">∞</span>
+                    </div>
+                    <div id="hud-wep-name" class="pb2-wep-name">Pistol</div>
+                </div>
+                <span id="hud-wep-next-icon" class="pb2-wep-next" aria-hidden="true">🗡️</span>
+            </button>
+
+            <!-- Eko Blitz Horizontal Vehicle Telemetry & Action Bar (Shown ONLY when driving/flying) -->
+            <div id="hud-veh-bar" class="pb2-veh-bar hidden" aria-label="Vehicle Controls &amp; Telemetry">
+                <span id="hud-veh-name" class="pb2-veh-name">Pickup truck</span>
+                <div class="pb2-gear-ring" aria-label="Gear">
+                    <span id="hud-gear-badge">N</span>
+                </div>
+                <div class="pb2-speed-stack">
+                    <span id="hud-speed">0</span>
+                    <span id="hud-speed-unit">mph</span>
+                </div>
+                <div class="pb2-veh-actions">
+                    <button id="btn-veh-exit" class="pb2-veh-btn" type="button" title="Exit Vehicle [F]" aria-label="Exit Vehicle">
+                        <svg viewBox="0 0 24 24" class="pb2-veh-svg" aria-hidden="true">
+                            <path d="M9.5 12H3.5m0 0 2.6-2.6M3.5 12l2.6 2.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M11 8.2h5.2l2.2 3.2h1.6c.6 0 1 .4 1 1v3.1h-1.6a1.7 1.7 0 0 1-3.3 0H12a1.7 1.7 0 0 1-3.3 0H8v-3l3-4.3z" fill="currentColor"/>
+                        </svg>
+                    </button>
+                    <button id="btn-veh-horn" class="pb2-veh-btn" type="button" title="Horn / Siren [K]" aria-label="Horn or Siren">
+                        <svg viewBox="0 0 24 24" class="pb2-veh-svg" aria-hidden="true">
+                            <path d="M4.5 10.2h3.1l4.8-3.7v11l-4.8-3.7H4.5z" fill="currentColor"/>
+                            <path d="M15.1 9.1a4.2 4.2 0 0 1 0 5.8M17.7 7a7.2 7.2 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                    <button id="btn-veh-lights" class="pb2-veh-btn lights-on" type="button" title="Toggle Headlights" aria-label="Toggle Headlights">
+                        <svg viewBox="0 0 24 24" class="pb2-veh-svg" aria-hidden="true">
+                            <path d="M11.5 6.8a5.2 5.2 0 0 0 0 10.4c1.3 0 2.1-.6 2.1-1.6V8.4c0-1-.8-1.6-2.1-1.6z" fill="currentColor"/>
+                            <path d="M15.8 8.4l4-1.2M15.8 12h4.4M15.8 15.6l4 1.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="hud-scoreboard" class="pb2-scoreboard" aria-label="Match Scoreboard"></div>
+            <div id="hud-mode-timer" class="pb2-timer">15:00</div>
+        </div>
+
+        <!-- Dual-Touch Mobile Controls Layer -->
+        <div id="touch-layer" class="touch-layer">
+            <!-- Bottom-Left (On Foot): Classic Translucent Cross D-Pad -->
+            <div id="joystick-zone" class="joystick-zone interactive">
+                <div id="joystick-base" class="pb2-dpad">
+                    <span class="dpad-tri dpad-nw" aria-hidden="true"></span>
+                    <span class="dpad-tri dpad-ne" aria-hidden="true"></span>
+                    <span class="dpad-tri dpad-sw" aria-hidden="true"></span>
+                    <span class="dpad-tri dpad-se" aria-hidden="true"></span>
+                    <span class="dpad-arm dpad-vert" aria-hidden="true"></span>
+                    <span class="dpad-arm dpad-horiz" aria-hidden="true"></span>
+                    <div id="joystick-knob" class="pb2-dpad-knob"></div>
+                </div>
+            </div>
+
+            <!-- Bottom-Left (Driving): Translucent Green Double-Chevron Left/Right Steering -->
+            <div id="touch-steer-cluster" class="pb2-steer-cluster hidden">
+                <button id="btn-touch-steer-left" class="pb2-arrow-btn" type="button" aria-label="Steer Left">
+                    <svg viewBox="0 0 48 48" class="pb2-chev-svg" aria-hidden="true">
+                        <polygon points="24,8 8,24 24,40 28,35 17,24 28,13" fill="currentColor"/>
+                        <polygon points="37,8 21,24 37,40 41,35 30,24 41,13" fill="currentColor" opacity="0.72"/>
+                    </svg>
+                </button>
+                <button id="btn-touch-steer-right" class="pb2-arrow-btn" type="button" aria-label="Steer Right">
+                    <svg viewBox="0 0 48 48" class="pb2-chev-svg" aria-hidden="true">
+                        <polygon points="24,8 40,24 24,40 20,35 31,24 20,13" fill="currentColor"/>
+                        <polygon points="11,8 27,24 11,40 7,35 18,24 7,13" fill="currentColor" opacity="0.72"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Bottom-Right: Minimalist Circular Fire Reticle & Driving Gas/Brake Chevrons -->
+            <div id="right-touch-zone" class="right-touch-zone">
+                <!-- On-Foot Action Cluster -->
+                <div id="touch-foot-cluster" class="pb2-foot-cluster">
+                    <div class="cluster-row">
+                        <button id="btn-touch-detonate-foot" class="touch-action-btn panel btn-amber hidden" type="button">DET</button>
+                        <button id="btn-touch-enter" class="touch-action-btn pb2-enter-btn hidden" type="button">ENTER</button>
+                    </div>
+                    <button id="btn-touch-fire-foot" class="pb2-fire-reticle" type="button" aria-label="Fire Weapon">
+                        <svg viewBox="0 0 64 64" class="pb2-fire-svg" aria-hidden="true">
+                            <circle cx="32" cy="32" r="28" fill="rgba(10, 12, 16, 0.28)" stroke="#be123c" stroke-width="1.6"/>
+                            <circle cx="32" cy="32" r="16" fill="none" stroke="#be123c" stroke-width="1.2"/>
+                            <line x1="15" y1="15" x2="27" y2="27" stroke="#be123c" stroke-width="1.4" stroke-linecap="round"/>
+                            <line x1="49" y1="15" x2="37" y2="27" stroke="#be123c" stroke-width="1.4" stroke-linecap="round"/>
+                            <line x1="15" y1="49" x2="27" y2="37" stroke="#be123c" stroke-width="1.4" stroke-linecap="round"/>
+                            <line x1="49" y1="49" x2="37" y2="37" stroke="#be123c" stroke-width="1.4" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Vehicle / Heli / RC Action Cluster -->
+                <div id="touch-veh-cluster" class="pb2-veh-cluster hidden">
+                    <div class="cluster-row">
+                        <button id="btn-touch-detonate-veh" class="touch-action-btn panel btn-amber hidden" type="button">DET</button>
+                        <button id="btn-touch-ascend" class="touch-action-btn panel btn-sky hidden" type="button">UP ▲</button>
+                        <button id="btn-touch-descend" class="touch-action-btn panel btn-sky hidden" type="button">DOWN ▼</button>
+                    </div>
+                    <div class="pb2-veh-drive-row">
+                        <button id="btn-touch-fire-veh" class="pb2-fire-reticle pb2-fire-sm" type="button" aria-label="Vehicle Fire">
+                            <svg viewBox="0 0 64 64" class="pb2-fire-svg" aria-hidden="true">
+                                <circle cx="32" cy="32" r="28" fill="rgba(10, 12, 16, 0.28)" stroke="#be123c" stroke-width="1.6"/>
+                                <circle cx="32" cy="32" r="16" fill="none" stroke="#be123c" stroke-width="1.2"/>
+                                <line x1="15" y1="15" x2="27" y2="27" stroke="#be123c" stroke-width="1.4" stroke-linecap="round"/>
+                                <line x1="49" y1="15" x2="37" y2="27" stroke="#be123c" stroke-width="1.4" stroke-linecap="round"/>
+                                <line x1="15" y1="49" x2="27" y2="37" stroke="#be123c" stroke-width="1.4" stroke-linecap="round"/>
+                                <line x1="49" y1="49" x2="37" y2="37" stroke="#be123c" stroke-width="1.4" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                        <div class="pb2-pedal-col">
+                            <button id="btn-touch-gas" class="pb2-arrow-btn" type="button" aria-label="Accelerate">
+                                <svg viewBox="0 0 48 48" class="pb2-chev-svg" aria-hidden="true">
+                                    <polygon points="8,24 24,8 40,24 35,28 24,17 13,28" fill="currentColor"/>
+                                    <polygon points="8,37 24,21 40,37 35,41 24,30 13,41" fill="currentColor" opacity="0.72"/>
+                                </svg>
+                            </button>
+                            <button id="btn-touch-brake" class="pb2-arrow-btn" type="button" aria-label="Brake or Reverse">
+                                <svg viewBox="0 0 48 48" class="pb2-chev-svg" aria-hidden="true">
+                                    <polygon points="8,24 24,40 40,24 35,20 24,31 13,20" fill="currentColor"/>
+                                    <polygon points="8,11 24,27 40,11 35,7 24,18 13,7" fill="currentColor" opacity="0.72"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Full-Screen Interactive City Street Atlas Modal ([M]) -->
+    <section id="fullmap-modal" class="fullmap-modal hidden" role="dialog" aria-modal="true" aria-label="Interactive City Street Atlas">
+        <div id="fullmap-canvas-wrap" class="fullmap-canvas-wrap">
+            <canvas id="fullmap-canvas"></canvas>
+        </div>
+
+        <div class="fullmap-header">
+            <div class="panel fullmap-title">
+                <span class="mta-bullet" aria-hidden="true">EB</span>
+                <div>
+                    <h2 id="fullmap-city-title">Lagos Street Atlas</h2>
+                    <p id="fullmap-player-info" class="fullmap-subtitle">You are at Marina Rd &amp; Broad St</p>
+                </div>
+            </div>
+            <label class="panel fullmap-search-wrap">
+                <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+                <input id="fullmap-search" class="fullmap-search" type="text" placeholder="Search streets, landmarks &amp; bus stops…" aria-label="Search street or landmark" autocomplete="off" spellcheck="false" />
+            </label>
+            <button id="close-fullmap-btn" class="panel tool-btn fullmap-close" type="button" title="Close map [M / Esc]">
+                <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span class="tool-label">Close</span><kbd>Esc</kbd>
+            </button>
+        </div>
+
+        <div class="map-controls">
+            <div class="panel map-compass" title="True North">
+                <svg viewBox="0 0 44 44" aria-hidden="true">
+                    <g id="map-compass-needle">
+                        <path d="M22 9.5 25.6 22h-7.2z" fill="#ff7a6b"/>
+                        <path d="M22 34.5 25.6 22h-7.2z" fill="rgba(255,255,255,0.72)"/>
+                        <text x="22" y="8" text-anchor="middle">N</text>
+                    </g>
+                </svg>
+            </div>
+            <div class="panel map-zoom">
+                <button id="map-zoom-in" class="icon-btn-sm" type="button" title="Zoom in" aria-label="Zoom in"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                <button id="map-zoom-out" class="icon-btn-sm" type="button" title="Zoom out" aria-label="Zoom out"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+            </div>
+            <div class="panel map-zoom">
+                <button id="map-center-player" class="icon-btn-sm" type="button" title="Center on player" aria-label="Center on player"><svg class="icon" aria-hidden="true"><use href="#i-locate"/></svg></button>
+                <button id="map-view-all" class="icon-btn-sm" type="button" title="Fit entire city" aria-label="Fit entire city"><svg class="icon" aria-hidden="true"><use href="#i-fit"/></svg></button>
+            </div>
+        </div>
+
+        <div class="fullmap-footer">
+            <div class="panel fullmap-status">
+                <span id="fullmap-hover-info">Tap anywhere on the map to teleport &amp; set GPS route · Drag to pan</span>
+            </div>
+        </div>
+
+        <div class="panel fullmap-legend">
+            <span class="legend-item"><span class="legend-swatch player-swatch"></span>You</span>
+            <span class="legend-item"><span class="legend-swatch rival-swatch"></span>Rival</span>
+            <span class="legend-item"><span class="legend-swatch landmark-swatch"></span>Landmark</span>
+            <span class="legend-item"><span class="legend-swatch bus-swatch"></span>Bus Stop</span>
+            <span class="legend-item"><span class="legend-swatch danfo-swatch"></span>Danfo</span>
+            <span class="legend-item"><span class="legend-swatch gps-swatch"></span>GPS</span>
+            <span class="legend-item"><span class="legend-swatch bridge-swatch"></span>Bridge</span>
+            <span id="fullmap-counts" class="legend-counts"></span>
+        </div>
+    </section>
+
+    <!-- MAIN MENU (Classic Eko Blitz: Bottom-Left Brand + Right Menu Stack) -->
+    <div id="start-menu" class="pb2-menu hidden">
+        <div class="pb2-scanlines" aria-hidden="true"></div>
+        <div class="pb2-brand-corner">
+            <div class="pb2-logo">
+                <span class="pb2-word">EKO</span><span class="pb2-two">BLITZ</span>
+            </div>
+            <div class="pb2-tagline">STREET SYNDICATE</div>
+        </div>
+        <div class="pb2-menu-stack">
+            <div id="pb2-breadcrumb" class="pb2-breadcrumb"></div>
+            <nav id="pb2-menu-list" class="pb2-menu-list" aria-label="Main Menu"></nav>
+        </div>
+    </div>
+
+    <!-- Vehicle Garage Modal (18 Vehicles) -->
+    <div id="garage-modal" class="overlay-screen hidden">
+        <div class="modal-box modal-wide panel">
+            <div class="modal-head">
+                <div>
+                    <div class="tag-sky">INSTANT VEHICLE SPAWNER</div>
+                    <h2>EKO BLITZ GARAGE (18 RIDES)</h2>
+                </div>
+                <button id="btn-close-garage" class="btn-secondary" type="button">CLOSE</button>
+            </div>
+            <div id="garage-grid" class="garage-grid"></div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="overlay-screen hidden">
+        <div class="modal-box panel">
+            <div class="modal-head">
+                <div>
+                    <div class="tag-taxi">PERFORMANCE &amp; CONTROLS</div>
+                    <h2>SETTINGS</h2>
+                </div>
+                <button id="btn-close-settings" class="btn-secondary" type="button">DONE</button>
+            </div>
+
+            <div class="settings-section">
+                <label class="settings-label">GRAPHICS QUALITY (ANDROID GPU)</label>
+                <div class="segmented-row">
+                    <button data-quality="low" class="seg-btn" type="button">LOW</button>
+                    <button data-quality="medium" class="seg-btn active" type="button">MEDIUM</button>
+                    <button data-quality="high" class="seg-btn" type="button">HIGH</button>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <label class="settings-label">TOUCH CONTROLS OVERLAY</label>
+                <div class="segmented-row">
+                    <button data-touch-pref="auto" class="seg-btn touch-pref-btn active" type="button">AUTO</button>
+                    <button data-touch-pref="on" class="seg-btn touch-pref-btn" type="button">ALWAYS ON</button>
+                    <button data-touch-pref="off" class="seg-btn touch-pref-btn" type="button">HIDDEN</button>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <button id="btn-settings-mute" class="btn-secondary full-width" type="button">🔊 PROCEDURAL AUDIO: ON</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pause / Game Settings & Match Results Modal -->
+    <div id="pause-modal" class="overlay-screen hidden">
+        <div class="modal-box panel center-text pause-modal-box">
+            <div id="pmodal-badge" class="badge-pill">GAME PAUSED</div>
+            <h2 id="pmodal-title" class="modal-big-title">EKO BLITZ</h2>
+            <p id="pmodal-sub" class="modal-sub">Settings, garage, atlas map, and match controls.</p>
+            <div id="pmodal-medal" class="medal-banner hidden"></div>
+
+            <div class="pause-stack">
+                <button id="btn-resume" class="btn-primary full-width" type="button">RESUME MATCH</button>
+                <button id="btn-next-campaign" class="btn-emerald-full full-width hidden" type="button">NEXT CAMPAIGN EVENT ▶</button>
+                <div id="pause-actions-grid" class="pause-quick-grid">
+                    <button id="btn-pause-settings" class="btn-secondary" type="button">⚙️ SETTINGS</button>
+                    <button id="btn-pause-garage" class="btn-secondary" type="button">🚗 GARAGE (18)</button>
+                    <button id="btn-pause-map" class="btn-secondary" type="button">🗺️ STREET ATLAS</button>
+                    <button id="btn-pause-rc" class="btn-secondary" type="button">🧨 RC BOMB CAR</button>
+                </div>
+                <div class="pause-quick-grid">
+                    <button id="btn-audio-toggle" class="btn-secondary" type="button">🔊 AUDIO: ON</button>
+                    <button id="btn-restart-match" class="btn-secondary" type="button">↻ RESTART EVENT</button>
+                </div>
+                <button id="btn-main-menu" class="btn-secondary full-width btn-rose" type="button">☰ MAIN MENU</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- First-Time Mode / Chapter Mini-Tutorial Modal -->
+    <div id="tutorial-modal" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="tut-title">
+        <div class="modal-box panel tut-box">
+            <div class="tut-head">
+                <span id="tut-icon" class="tut-icon" aria-hidden="true">🎯</span>
+                <div>
+                    <div id="tut-badge" class="badge-pill">QUICK BRIEFING</div>
+                    <h2 id="tut-title" class="tut-title">MODE GUIDE</h2>
+                </div>
+            </div>
+            <p id="tut-summary" class="tut-summary"></p>
+            <ul id="tut-tips" class="tut-tips"></ul>
+            <button id="btn-tutorial-ok" class="btn-primary full-width" type="button">GOT IT · START</button>
+        </div>
+    </div>
+
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
